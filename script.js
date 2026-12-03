@@ -49,6 +49,7 @@ let currentPlayer = "";
 let playerScore = 0;
 
 const completedLevels = new Set();
+const revealedLevels = new Set();
 
 const players = [
     { name: "Kim", score: 15 },
@@ -264,7 +265,11 @@ document
             );
 
             if (complete) {
-                if (!completedLevels.has(currentLevel)) {
+                if (revealedLevels.has(currentLevel)) {
+                    status.textContent =
+                        "Correct! No points awarded because the solution was revealed.";
+                    status.className = "success";
+                } else if (!completedLevels.has(currentLevel)) {
                     const points = points_for_level(currentLevel);
 
                     completedLevels.add(currentLevel);
@@ -299,6 +304,9 @@ document
 
         try {
             const solution = await getSolution();
+
+            // Remember that the solution was revealed for this level
+            revealedLevels.add(currentLevel);
 
             [...board.children].forEach((cell, i) => {
                 const row = Math.floor(i / 9);
@@ -342,6 +350,9 @@ document
         playerScore = 0;
         currentPuzzle = null;
         currentLevel = null;
+
+        completedLevels.clear();
+        revealedLevels.clear();
 
         document.querySelector("#game")
             .classList.add("hidden");
