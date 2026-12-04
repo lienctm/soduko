@@ -24,13 +24,24 @@ The Sudoku-solving logic is implemented in Prolog using Constraint Logic Program
 ## How to Run
 
 1. Install SWI-Prolog.
+For Linux/macOS
+```bash
+sudo apt-get update
+sudo apt-get install swi-prolog
+```
+For Windows(winget)
+```bash
+winget install SWI-Prolog.SWI-Prolog
+```
 
 2. Download or clone this repository.
+```bash
+git clone https://github.com/lienctm/soduko.git
+```
 
 3. Open a terminal in the project folder.
 
 4. Run:
-
 ```bash
 swipl sudoku.pl
 ```
@@ -42,7 +53,6 @@ http://localhost:8080/
 ```
 
 ## Technologies
-
 - SWI-Prolog
 - CLP(FD)
 - HTML
@@ -50,7 +60,6 @@ http://localhost:8080/
 - JavaScript
 
 ## Authors
-
 Lien Cao  
 Yamaguchi Mari
 
